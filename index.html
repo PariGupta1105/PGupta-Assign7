@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block container %}
+<main>
+    <div id="mainLeft">
+        <h1 class="welcomeText">
+            Welcome to your next favorite read!
+        </h1>
+
+        <p class="welcomeText">
+            If you love a good mystery, a world full of magic, or a story set among the stars, we have something for you.
+        </p>
+        <p class="welcomeText">
+             If you prefer romance or true stories that teach you something new, you've come to the right place.
+        </p>
+        <p class="welcomeText">
+            We keep our prices low so you keep coming back to read more.
+        </p>
+    </div>
+
+    <div id="mainRight">
+        <h1>Shop by category:</h1>
+        <div id="categorySelections">
+            {% for category in categories %}
+            <div class="category">
+                <p>
+                    <a href="{{ url_for('category', categoryId=category.categoryId) }}">
+                        {{ category.categoryName }}
+                    </a>
+                </p>
+
+                <a href="{{ url_for('category', categoryId=category.categoryId) }}">
+                    <img
+                        src="{{ url_for('static', filename=category.categoryImage) }}"
+                        alt="{{ category.categoryName }}"
+                    >
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+{% endblock %}
